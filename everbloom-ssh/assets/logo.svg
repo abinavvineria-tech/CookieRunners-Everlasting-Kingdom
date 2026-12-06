@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Everbloom SSH — White Lily">
+  <title>Everbloom SSH — White Lily Edition</title>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#182332"/>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="none" stroke="#D8BD78" stroke-width="6"/>
+  <!-- White Lily petals -->
+  <g fill="#F8F7F0">
+    <ellipse cx="128" cy="78" rx="26" ry="48"/>
+    <ellipse cx="128" cy="78" rx="26" ry="48" transform="rotate(72 128 128)"/>
+    <ellipse cx="128" cy="78" rx="26" ry="48" transform="rotate(144 128 128)"/>
+    <ellipse cx="128" cy="78" rx="26" ry="48" transform="rotate(216 128 128)"/>
+    <ellipse cx="128" cy="78" rx="26" ry="48" transform="rotate(288 128 128)"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.85">
+    <ellipse cx="128" cy="86" rx="14" ry="32"/>
+    <ellipse cx="128" cy="86" rx="14" ry="32" transform="rotate(72 128 128)"/>
+    <ellipse cx="128" cy="86" rx="14" ry="32" transform="rotate(144 128 128)"/>
+    <ellipse cx="128" cy="86" rx="14" ry="32" transform="rotate(216 128 128)"/>
+    <ellipse cx="128" cy="86" rx="14" ry="32" transform="rotate(288 128 128)"/>
+  </g>
+  <!-- Golden heart -->
+  <circle cx="128" cy="128" r="17" fill="#D8BD78"/>
+  <circle cx="128" cy="128" r="8" fill="#536D55"/>
+  <!-- Botanical stem leaves -->
+  <path d="M128 150 q-34 22 -52 52 q34 -4 52 -26 Z" fill="#A8C5A0"/>
+  <path d="M128 150 q34 22 52 52 q-34 -4 -52 -26 Z" fill="#536D55"/>
+  <text x="128" y="232" text-anchor="middle" font-family="serif" font-size="17" fill="#D8BD78" letter-spacing="3">EVERBLOOM SSH</text>
+</svg>

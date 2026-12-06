@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Everbloom SSH
+GenericName=SSH Client
+Comment=Everbloom SSH — White Lily Edition. One Connection. One Kingdom. One United.
+Exec=everbloom-ssh gui
+Icon=everbloom-ssh
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=ssh;sftp;terminal;everbloom;
+StartupNotify=true

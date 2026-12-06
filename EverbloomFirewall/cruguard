@@ -1,0 +1,77 @@
+#!/data/data/com.termux/files/usr/bin/env bash
+# cruguard — Everbloom Firewall command-line interface (CRU Guard)
+#
+# Cookie Runners United
+# One Run. One Dream. One Secure Kingdom.
+#
+# This launcher locates the CRU Guard engine and runs it with the system
+# Python 3 interpreter. It never requires root and never invokes privileged
+# network commands.
+
+set -euo pipefail
+
+# --- locate the engine -----------------------------------------------------
+resolve_engine() {
+  local candidate
+  # 1) Installed location (installed by install.sh into $PREFIX/share).
+  local prefix="${PREFIX:-/data/data/com.termux/files/usr}"
+  candidate="$prefix/share/everbloom-firewall/src"
+  if [ -d "$candidate/everbloom_firewall" ]; then
+    printf '%s' "$candidate"
+    return 0
+  fi
+  # 2) Development checkout: <repo>/EverbloomFirewall/src
+  local self="$0"
+  # Resolve symlinks so the launcher works from $PREFIX/bin.
+  while [ -L "$self" ]; do
+    local target
+    target="$(readlink "$self")"
+    case "$target" in
+      /*) self="$target" ;;
+      *)  self="$(dirname "$self")/$target" ;;
+    esac
+  done
+  local dir
+  dir="$(cd "$(dirname "$self")" && pwd)"
+  candidate="$dir/../share/everbloom-firewall/src"
+  if [ -d "$candidate/everbloom_firewall" ]; then
+    printf '%s' "$candidate"
+    return 0
+  fi
+  candidate="$dir/src"
+  if [ -d "$candidate/everbloom_firewall" ]; then
+    printf '%s' "$candidate"
+    return 0
+  fi
+  candidate="$dir/../EverbloomFirewall/src"
+  if [ -d "$candidate/everbloom_firewall" ]; then
+    printf '%s' "$candidate"
+    return 0
+  fi
+  return 1
+}
+
+ENGINE_SRC="$(resolve_engine)" || {
+  printf '%s\n' "cruguard: the CRU Guard engine could not be located." >&2
+  printf '%s\n' "Reinstall with: bash install.sh" >&2
+  exit 127
+}
+
+# --- locate python ---------------------------------------------------------
+PYTHON=""
+for candidate_python in "${PREFIX:-/data/data/com.termux/files/usr}/bin/python3" python3 python; do
+  if command -v "$candidate_python" >/dev/null 2>&1; then
+    PYTHON="$candidate_python"
+    break
+  fi
+done
+
+if [ -z "$PYTHON" ]; then
+  printf '%s\n' "cruguard: python3 was not found. Install it with: pkg install python" >&2
+  exit 127
+fi
+
+export PYTHONPATH="$ENGINE_SRC${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONDONTWRITEBYTECODE=1
+
+exec "$PYTHON" -m everbloom_firewall "$@"

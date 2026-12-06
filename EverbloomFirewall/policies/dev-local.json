@@ -1,0 +1,21 @@
+{
+  "name": "dev-local",
+  "title": "Local development — loopback only",
+  "description": "Development servers run on loopback so they can be previewed in a browser without exposing them to the local network.",
+  "organization": "Cookie Runners United",
+  "rules": [
+    {
+      "id": "p-dev-001",
+      "service": "devserver",
+      "action": "deny",
+      "scope": "localhost",
+      "ports": [3000, 5000, 5173, 8000, 8080],
+      "protocol": "tcp",
+      "profile": "dev-local",
+      "enabled": true,
+      "note": "Development servers restricted to localhost",
+      "created_at": "",
+      "updated_at": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "everbloom-ssh"
+version = "1.0.0"
+description = "Everbloom SSH — White Lily Edition: a secure SSH client with CLI, Textual TUI and (Linux) PySide6 GUI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Everbloom Kingdom" }]
+keywords = ["ssh", "sftp", "terminal", "tui", "termux", "white-lily"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+    "Topic :: System :: Networking",
+]
+
+dependencies = [
+    "paramiko>=3.4",
+    "cryptography>=42.0",
+    "rich>=13.0",
+    "textual>=0.86",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+everbloom-ssh = "everbloom_ssh.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["everbloom_ssh*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

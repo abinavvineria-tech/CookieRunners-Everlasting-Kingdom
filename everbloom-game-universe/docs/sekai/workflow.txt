@@ -1,0 +1,35 @@
+{
+  "workflows": [
+    {
+      "name": "sekai",
+      "title": "Make a Sekai game from your idea",
+      "description": "Make a new game from the person's own idea: turn it into a short spec, design it with Sekai's library, build it for phones, test it like a player, and upload it as a private draft.",
+      "arguments": {
+        "idea": "the game to make, in a line or more, e.g. \"a rhythm game about cats\""
+      }
+    },
+    {
+      "name": "sekailize",
+      "title": "Sekailize this game",
+      "description": "Preserve and optimize an existing game for Sekai: compress original media, remove unnecessary branding, load progressively, add bridge/editable support and verify the imported private draft.",
+      "arguments": {
+        "path": "the game's folder or build output (default: this project)",
+        "features": "bridge features wanted, e.g. \"vibration\""
+      }
+    },
+    {
+      "name": "sekai-inspired",
+      "title": "Make a Sekai game inspired by another",
+      "description": "Make a new game from what makes another game fun: keep its core, give it a new theme, art and names, build it for phones, test it like a player, and upload it as a private draft.",
+      "arguments": {
+        "source": "the game that inspires it: a link, a local folder, or a description",
+        "direction": "optional theme or wishes, e.g. \"underwater, for kids\""
+      }
+    }
+  ],
+  "next": "Call sekai_get_workflow again with name and that workflow's arguments, then follow the instructions it returns.",
+  "_budget": {
+    "burst": 59
+  }
+}
+{"workflows":[{"name":"sekai","title":"Make a Sekai game from your idea","description":"Make a new game from the person's own idea: turn it into a short spec, design it with Sekai's library, build it for phones, test it like a player, and upload it as a private draft.","arguments":{"idea":"the game to make, in a line or more, e.g. \"a rhythm game about cats\""}},{"name":"sekailize","title":"Sekailize this game","description":"Preserve and optimize an existing game for Sekai: compress original media, remove unnecessary branding, load progressively, add bridge/editable support and verify the imported private draft.","arguments":{"path":"the game's folder or build output (default: this project)","features":"bridge features wanted, e.g. \"vibration\""}},{"name":"sekai-inspired","title":"Make a Sekai game inspired by another","description":"Make a new game from what makes another game fun: keep its core, give it a new theme, art and names, build it for phones, test it like a player, and upload it as a private draft.","arguments":{"source":"the game that inspires it: a link, a local folder, or a description","direction":"optional theme or wishes, e.g. \"underwater, for kids\""}}],"next":"Call sekai_get_workflow again with name and that workflow's arguments, then follow the instructions it returns.","_budget":{"burst":59}}

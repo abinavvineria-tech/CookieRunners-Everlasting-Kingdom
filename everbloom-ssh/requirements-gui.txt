@@ -1,0 +1,4 @@
+# Everbloom SSH desktop GUI dependencies — Ubuntu/Linux desktops ONLY.
+# PySide6 is not supported natively on Android/Termux; there, use the
+# fully supported TUI/CLI (everbloom-ssh tui).
+PySide6>=6.6

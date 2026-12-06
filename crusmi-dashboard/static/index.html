@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRUSMI Training Dashboard · Everbloom Kingdom</title>
+  <meta name="description" content="CRUSMI (Cookie Runners United Shadow Milk India) training dashboard — squad readiness, training log and match records.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🍪</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">🍪</span>
+        <div>
+          <h1>CRUSMI</h1>
+          <p class="brand-sub">Cookie Runners United Shadow Milk India</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="motto">One Run. One Dream. One United.</span>
+        <span class="stamp" id="stamp">loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <div class="hero-copy">
+        <h2>Training Dashboard</h2>
+        <p>Live squad readiness at United Stadium, Trichy — head coach Shadow Milk Cookie, captain Abinav.
+           Fictional CRUSMI continuity, separate from official Cookie Run canon.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-gold" id="refresh-btn">Refresh</button>
+        <button class="btn btn-ghost" id="theme-btn" title="Toggle theme">◐ Theme</button>
+      </div>
+    </section>
+
+    <section class="stat-grid" id="stat-grid" aria-label="Team overview"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Squad Readiness</h3>
+        <span class="hint" id="squad-hint"></span>
+      </div>
+      <div class="roster" id="roster"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Training Log</h3>
+          <span class="hint" id="training-hint"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Member</th><th>Session</th><th>Focus</th><th>Min</th><th>Rating</th></tr>
+            </thead>
+            <tbody id="training-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Match Records</h3>
+          <span class="hint" id="matches-hint"></span>
+        </div>
+        <div class="match-list" id="match-list"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Coach Alerts</h3>
+        <span class="hint">Readiness flags worth a look</span>
+      </div>
+      <ul class="alerts" id="alerts"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Readiness Formula</h3>
+        <span class="hint">How the numbers are calculated</span>
+      </div>
+      <div class="formula" id="formula"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Everbloom Kingdom · CRUSMI Training Dashboard · One Kingdom. Every Cookie. One Everlasting Bloom.</p>
+      <p class="disclaimer">Fan-made project. Not affiliated with or endorsed by Devsisters. CRUSMI is a fictional continuity; PureLily = White Lily Cookie + Pure Vanilla Cookie, both equally important.</p>
+    </footer>
+  </main>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

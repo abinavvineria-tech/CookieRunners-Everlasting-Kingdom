@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "engine": "CRU Guard",
+  "app": "Everbloom Firewall",
+  "organization": "Cookie Runners United",
+  "motto": "One Run. One Dream. One Secure Kingdom.",
+  "platform": "Native Termux (Android, ARM64)",
+  "paths": {
+    "config": "~/.everbloom/firewall/config.json",
+    "rules": "~/.everbloom/firewall/rules.json",
+    "state": "~/.everbloom/firewall/state.json",
+    "logs": "~/.everbloom/firewall/logs/",
+    "backups": "~/.everbloom/firewall/backups/",
+    "profiles": "~/.everbloom/firewall/profiles/"
+  },
+  "defaults": {
+    "default_scope": "localhost",
+    "default_action": "deny",
+    "dry_run": false,
+    "audit_retention_days": 90,
+    "monitor_interval_seconds": 5,
+    "probe_timeout_seconds": 0.4
+  },
+  "services": {
+    "gitea": {
+      "label": "Gitea server",
+      "ports": [3000, 2222],
+      "config_paths": [
+        "~/.config/gitea/app.ini",
+        "~/.everbloom-gitea/config/app.ini"
+      ],
+      "bind_control": "HTTP_ADDR"
+    },
+    "sshd": {
+      "label": "Termux SSH server",
+      "ports": [8022],
+      "config_paths": [
+        "~/.local/share/termux/sshd_config",
+        "$PREFIX/etc/ssh/sshd_config"
+      ],
+      "bind_control": "ListenAddress"
+    },
+    "devserver": {
+      "label": "Local development server",
+      "ports": [3000, 5000, 5173, 8000, 8080],
+      "config_paths": [],
+      "bind_control": null
+    }
+  },
+  "security": {
+    "requires_root": false,
+    "modifies_android_networking": false,
+    "runs_privileged_commands": false,
+    "claims_system_wide_firewall": false,
+    "note": "CRU Guard is a user-space service exposure manager. It never filters packets and never modifies Android's network stack."
+  }
+}

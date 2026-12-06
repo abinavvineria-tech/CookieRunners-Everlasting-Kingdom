@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "description": "CRUSMI training sessions log. Each entry records one training session for one squad member.",
+    "schema": {
+      "id": "unique session id",
+      "date": "YYYY-MM-DD",
+      "member": "squad member id (from squad.json)",
+      "member_name": "display name snapshot",
+      "session": "session title",
+      "focus": "list of focus areas",
+      "minutes": "duration in minutes",
+      "rating": "session rating 1-10",
+      "notes": "free text",
+      "simulated": "true when the entry is a sample/demo record, not a real logged session",
+      "logged_at": "ISO timestamp"
+    },
+    "canonical_status": "CRUSMI fictional continuity — training records are project fiction, not official Devsisters data.",
+    "last_updated": "2026-12-06"
+  },
+  "entries": [
+    {
+      "id": "tr-sample-0001",
+      "date": "2026-12-04",
+      "member": "m-shadow-milk-cookie",
+      "member_name": "Shadow Milk Cookie",
+      "session": "Trickster's Ladder drills",
+      "focus": ["coordination", "endurance"],
+      "minutes": 60,
+      "rating": 8,
+      "notes": "Sample entry — head coach runs the ladder sets. Replace or delete once real sessions are logged.",
+      "simulated": true,
+      "logged_at": "2026-12-04T19:00:00+05:30"
+    },
+    {
+      "id": "tr-sample-0002",
+      "date": "2026-12-05",
+      "member": "m-shadow-milk-cookie",
+      "member_name": "Shadow Milk Cookie",
+      "session": "United Stadium scrimmage review",
+      "focus": ["strategy", "teamwork"],
+      "minutes": 45,
+      "rating": 9,
+      "notes": "Sample entry — film review of the scrimmage shapes.",
+      "simulated": true,
+      "logged_at": "2026-12-05T20:15:00+05:30"
+    },
+    {
+      "id": "tr-sample-0003",
+      "date": "2026-12-05",
+      "member": "m-captain-abinav",
+      "member_name": "Captain Abinav",
+      "session": "Squad meeting & tactics board",
+      "focus": ["strategy", "leadership"],
+      "minutes": 40,
+      "rating": 7,
+      "notes": "Sample entry — captain sets the weekly game plan.",
+      "simulated": true,
+      "logged_at": "2026-12-05T21:00:00+05:30"
+    },
+    {
+      "id": "tr-sample-0004",
+      "date": "2026-12-06",
+      "member": "m-og-white-lily",
+      "member_name": "OG White Lily",
+      "session": "PureLily pair drills",
+      "focus": ["sync", "accuracy"],
+      "minutes": 50,
+      "rating": 8,
+      "notes": "Sample entry — OG White Lily and Pure Vanilla Cookie train the pair drills together.",
+      "simulated": true,
+      "logged_at": "2026-12-06T08:30:00+05:30"
+    },
+    {
+      "id": "tr-sample-0005",
+      "date": "2026-12-06",
+      "member": "m-pure-vanilla-cookie",
+      "member_name": "Pure Vanilla Cookie",
+      "session": "PureLily pair drills",
+      "focus": ["sync", "accuracy"],
+      "minutes": 50,
+      "rating": 9,
+      "notes": "Sample entry — Pure Vanilla Cookie runs the pair drills with OG White Lily.",
+      "simulated": true,
+      "logged_at": "2026-12-06T08:30:00+05:30"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "termux",
+  "title": "Native Termux — device-local lockdown",
+  "description": "Every managed service is bound to localhost. Nothing is reachable from the local network. Use this profile on a personal device or when travelling on untrusted Wi-Fi.",
+  "organization": "Cookie Runners United",
+  "rules": [
+    {
+      "id": "p-tmx-001",
+      "service": "gitea",
+      "action": "deny",
+      "scope": "localhost",
+      "ports": [3000],
+      "protocol": "tcp",
+      "profile": "termux",
+      "enabled": true,
+      "note": "Gitea web bound to localhost only",
+      "created_at": "",
+      "updated_at": ""
+    },
+    {
+      "id": "p-tmx-002",
+      "service": "gitea",
+      "action": "deny",
+      "scope": "localhost",
+      "ports": [2222],
+      "protocol": "tcp",
+      "profile": "termux",
+      "enabled": true,
+      "note": "Gitea built-in SSH bound to localhost only",
+      "created_at": "",
+      "updated_at": ""
+    },
+    {
+      "id": "p-tmx-003",
+      "service": "sshd",
+      "action": "deny",
+      "scope": "localhost",
+      "ports": [8022],
+      "protocol": "tcp",
+      "profile": "termux",
+      "enabled": true,
+      "note": "Termux SSH bound to localhost only",
+      "created_at": "",
+      "updated_at": ""
+    },
+    {
+      "id": "p-tmx-004",
+      "service": "devserver",
+      "action": "deny",
+      "scope": "localhost",
+      "ports": [3000, 5000, 5173, 8000, 8080],
+      "protocol": "tcp",
+      "profile": "termux",
+      "enabled": true,
+      "note": "Development servers bound to localhost only",
+      "created_at": "",
+      "updated_at": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "description": "CRUSMI match records. Result codes: W (win), D (draw), L (loss).",
+    "canonical_status": "CRUSMI fictional continuity — match results are project fiction, not official game records.",
+    "last_updated": "2026-12-06"
+  },
+  "matches": [
+    {
+      "id": "mx-sample-0001",
+      "date": "2026-12-03",
+      "opponent": "Training Scrimmage Squad",
+      "result": "W",
+      "score": "3-1",
+      "competition": "Internal Scrimmage",
+      "venue": "United Stadium",
+      "notes": "Sample entry — internal scrimmage used to test the new formation.",
+      "simulated": true,
+      "logged_at": "2026-12-03T22:00:00+05:30"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@everbloom/server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Everbloom Game Universe API — Node.js backend with SQLite persistence, authentication, shared progression and publishing status.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "tsc -b --pretty false",
+    "start": "node dist/index.js",
+    "dev": "node --watch --experimental-strip-types src/index.ts"
+  },
+  "dependencies": {
+    "@everbloom/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everbloom: The Great Run 🌸</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #0b2a6f url("https://prod-data.sekai.chat/aiu-asset-image/import/auto/481524ec2c232db1a2677c6f42ce3a34.jpg") center top / cover no-repeat fixed;
+    color: #ffffff; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 520px; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  header { text-align: center; background: rgba(6,26,74,0.82); border: 2px solid #c9a227; border-radius: 14px; padding: 8px 10px; }
+  h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+  .sub { margin: 3px 0 0; color: #f2c94c; font-size: 0.85rem; font-weight: 600; }
+  .hud { display: flex; justify-content: space-between; gap: 6px; background: rgba(11,42,111,0.9); border: 1px solid #2f6df6; border-radius: 10px; padding: 7px 10px; font-weight: 700; font-size: 0.95rem; }
+  .stage { position: relative; border: 2px solid #c9a227; border-radius: 14px; overflow: hidden; background: #0b2a6f; }
+  canvas { display: block; width: 100%; height: 46vh; min-height: 260px; touch-action: none; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: rgba(6,26,74,0.78); padding: 14px; }
+  .overlay h2 { margin: 0; font-size: 1.3rem; }
+  .overlay p { margin: 0; font-size: 0.92rem; line-height: 1.45; max-width: 34em; }
+  .hidden { display: none !important; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button { min-height: 56px; border-radius: 12px; border: 2px solid #c9a227; background: #f4f7ff; color: #08122e; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+  button:active { background: #f2c94c; }
+  .big { background: #c9a227; color: #08122e; font-size: 1.15rem; padding: 0 22px; min-height: 52px; }
+  .row { display: flex; gap: 8px; justify-content: center; }
+  .hint { text-align: center; font-size: 0.82rem; color: #dbe6ff; margin: 0; text-shadow: 0 1px 3px #000; }
+  @media (prefers-reduced-motion: reduce) { .hint { color: #fff; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌸 Everbloom: The Great Run 🍪</h1>
+    <p class="sub">Jump the brambles · Slide the golden arches · Gather the petals!</p>
+  </header>
+  <div class="hud" aria-live="polite">
+    <span id="score">Score 0</span>
+    <span id="petals">🌸 0</span>
+    <span id="best">Best 0</span>
+    <span id="shield" title="Everlily Blessing shield">💛 0</span>
+  </div>
+  <div class="stage">
+    <canvas id="game" width="520" height="340" aria-label="Everbloom Great Run game area. Use the Jump and Slide buttons, tap, or arrow keys."></canvas>
+    <div class="overlay" id="startScreen">
+      <h2>🍪 Pip Lily is ready to run!</h2>
+      <p>🌿 <strong>Jump</strong> over brambles (tap / Space)<br>🌉 <strong>Slide</strong> under golden arches (↓ key / Slide button)<br>🌸 Petals = 50 · ✨ Golden petal = 150<br>💛 Every 15 petals earns an Everlily Blessing shield that saves you once.</p>
+      <button class="big" id="startBtn">▶ Start Run</button>
+    </div>
+    <div class="overlay hidden" id="overScreen">
+      <h2>🌸 Run Complete!</h2>
+      <p id="finalText">Score 0</p>
+      <button class="big" id="againBtn">↻ Run Again</button>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="jumpBtn" aria-label="Jump over brambles">⬆️ Jump</button>
+    <button id="slideBtn" aria-label="Slide under golden arches">⬇️ Slide</button>
+  </div>
+  <div class="row">
+    <button id="musicBtn" aria-label="Toggle music">🎵 Music: On</button>
+    <button id="pauseBtn" aria-label="Pause or resume">⏸ Pause</button>
+  </div>
+  <p class="hint">Keyboard: Space / ↑ jump · ↓ / S slide · P pause &nbsp;|&nbsp; One Kingdom. Every Cookie. One Everlasting Bloom.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("game");
+  var ctx = canvas.getContext("2d");
+  var scoreEl = document.getElementById("score");
+  var petalsEl = document.getElementById("petals");
+  var bestEl = document.getElementById("best");
+  var shieldEl = document.getElementById("shield");
+  var startScreen = document.getElementById("startScreen");
+  var overScreen = document.getElementById("overScreen");
+  var finalText = document.getElementById("finalText");
+
+  var W = 520, H = 340, GROUND = 292;
+  var state = "ready"; // ready | playing | paused | over
+  var distance = 0, petals = 0, shields = 0, best = 0;
+  var speed = 265;
+  var playerY = 0, vy = 0, grounded = true, sliding = false;
+  var obstacles = [], items = [];
+  var nextSpawn = 460;
+  var shake = 0;
+
+  var reduced = false;
+  try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduced = false; }
+
+  var music = new Audio("https://prod-data.sekai.chat/aiu-bgm/e90bf312-7140-4433-b63d-1489d4ce76ef_The%20Enchanted%20Forest_normalized.mp3");
+  music.loop = true; music.volume = 0.45;
+  var jumpSfx = new Audio("https://prod-data.sekai.chat/aiu-music-sfx/auto/84dd8afcce8aa94c82822f0753c854ef.mp3");
+  jumpSfx.volume = 0.5;
+  var musicOn = true;
+
+  function playJump() { try { jumpSfx.currentTime = 0; var p = jumpSfx.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  function startMusic() { if (!musicOn) return; try { var p = music.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+
+  function reset() {
+    distance = 0; petals = 0; shields = 0; speed = reduced ? 215 : 265;
+    playerY = 0; vy = 0; grounded = true; sliding = false;
+    obstacles = []; items = []; nextSpawn = 460; shake = 0;
+  }
+  function hud() {
+    scoreEl.textContent = "Score " + Math.floor(distance + petals * 50);
+    petalsEl.textContent = "🌸 " + petals;
+    bestEl.textContent = "Best " + best;
+    shieldEl.textContent = "💛 " + shields;
+  }
+  function start() {
+    reset(); state = "playing";
+    startScreen.classList.add("hidden");
+    overScreen.classList.add("hidden");
+    startMusic(); hud();
+  }
+  function gameOver() {
+    state = "over";
+    var total = Math.floor(distance + petals * 50);
+    if (total > best) best = total;
+    finalText.textContent = "Score " + total + " · 🌸 " + petals + " petals · Best " + best;
+    overScreen.classList.remove("hidden");
+    try { music.pause(); } catch (e) {}
+    hud();
+  }
+  function hit() {
+    if (shields > 0) {
+      shields--; shake = reduced ? 0 : 9;
+      obstacles = obstacles.filter(function (o) { return o.x > 60; });
+      hud(); return;
+    }
+    gameOver();
+  }
+  function doJump() {
+    if (state === "ready") { start(); return; }
+    if (state !== "playing") return;
+    if (grounded) { vy = 640; grounded = false; sliding = false; playJump(); }
+  }
+  function step(dt) {
+    if (state !== "playing") return;
+    var t = Math.min(dt, 0.05);
+    speed = Math.min(700, speed + t * 7);
+    var travel = speed * t;
+    distance += travel;
+    if (!grounded) {
+      vy -= 1500 * t; playerY += vy * t;
+      if (playerY <= 0) { playerY = 0; vy = 0; grounded = true; }
+    }
+    var i, o, it;
+    for (i = 0; i < obstacles.length; i++) obstacles[i].x -= travel;
+    for (i = 0; i < items.length; i++) items[i].x -= travel;
+    for (i = 0; i < obstacles.length; i++) {
+      o = obstacles[i];
+      if (Math.abs(o.x) > 27) continue;
+      if (o.kind === "bramble" && playerY < 36) { hit(); if (state !== "playing") return; }
+      if (o.kind === "arch" && !sliding) { hit(); if (state !== "playing") return; }
+    }
+    for (i = 0; i < items.length; i++) {
+      it = items[i];
+      if (it.taken) continue;
+      if (Math.abs(it.x) <= 32 && Math.abs(it.y - (playerY + 30)) <= 44) {
+        it.taken = true; petals++;
+        if (it.golden) distance += 100;
+        if (petals % 15 === 0) shields++;
+      }
+    }
+    obstacles = obstacles.filter(function (o) { return o.x > -80; });
+    items = items.filter(function (o) { return o.x > -80 && !o.taken; });
+    while (nextSpawn < distance + 880) {
+      var at = nextSpawn - distance;
+      if (Math.random() < 0.62) {
+        obstacles.push({ x: at, kind: Math.random() < 0.65 ? "bramble" : "arch" });
+      } else {
+        var golden = Math.random() < 0.18;
+        var hy = Math.random() < 0.4 ? 104 : 36;
+        for (var k = 0; k < 3; k++) items.push({ x: at + k * 54, y: hy, golden: golden, taken: false });
+      }
+      nextSpawn += 300 + Math.random() * 360;
+    }
+    if (shake > 0) shake = Math.max(0, shake - t * 40);
+    hud();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var ox = shake ? (Math.random() - 0.5) * shake : 0;
+    ctx.save(); ctx.translate(ox, 0);
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#0b2a6f"); grad.addColorStop(0.65, "#2f6df6"); grad.addColorStop(1, "#16408f");
+    ctx.fillStyle = grad; ctx.fillRect(-12, 0, W + 24, H);
+    ctx.fillStyle = "#f2c94c";
+    for (var s = 0; s < 26; s++) {
+      var sx = ((s * 97 - distance * 0.25) % (W + 40) + (W + 40)) % (W + 40) - 20;
+      ctx.globalAlpha = 0.35 + (s % 5) * 0.1;
+      ctx.fillRect(sx, 18 + (s * 53) % 150, 3, 3);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#123a8f"; ctx.fillRect(-12, GROUND, W + 24, H - GROUND);
+    ctx.fillStyle = "#f2c94c"; ctx.fillRect(-12, GROUND, W + 24, 4);
+    ctx.fillStyle = "#5fd6b4";
+    for (var g = 0; g < 14; g++) {
+      var gx = ((g * 83 - distance) % (W + 30) + (W + 30)) % (W + 30) - 15;
+      ctx.fillRect(gx, GROUND - 4 - (g % 3) * 3, 10, 5);
+    }
+    var i, o, it;
+    ctx.font = "26px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (i = 0; i < items.length; i++) {
+      it = items[i];
+      ctx.fillText(it.golden ? "✨" : "🌸", 20 + it.x, GROUND - it.y);
+    }
+    for (i = 0; i < obstacles.length; i++) {
+      o = obstacles[i];
+      var px = 20 + o.x;
+      if (o.kind === "bramble") {
+        ctx.fillText("🌿", px, GROUND - 20);
+        ctx.fillText("🌿", px + 16, GROUND - 12);
+      } else {
+        ctx.fillStyle = "#c9a227"; ctx.fillRect(px - 26, GROUND - 88, 52, 12);
+        ctx.fillRect(px - 26, GROUND - 88, 8, 88); ctx.fillRect(px + 18, GROUND - 88, 8, 88);
+        ctx.fillStyle = "#f2c94c"; ctx.font = "15px serif"; ctx.fillText("🌸🌸🌸", px, GROUND - 96);
+        ctx.font = "26px serif";
+      }
+    }
+    var ph = sliding ? 24 : 42;
+    var py = GROUND - playerY - ph;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(4, py, 34, ph, 9); else ctx.rect(4, py, 34, ph);
+    ctx.fill();
+    ctx.font = sliding ? "18px serif" : "26px serif";
+    ctx.fillText("🍪", 21, py + ph / 2 + 1);
+    if (sliding) { ctx.font = "13px serif"; ctx.fillText("💨", 44, GROUND - 10); }
+    if (shields > 0) { ctx.font = "18px serif"; ctx.fillText("💛", 52, py - 6); }
+    ctx.restore();
+    if (state === "paused") {
+      ctx.fillStyle = "rgba(6,26,74,0.65)"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("⏸ Paused — tap Pause to resume", W / 2, H / 2);
+    }
+  }
+  var last = performance.now();
+  function loop(now) {
+    var dt = (now - last) / 1000; last = now;
+    step(dt); draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  var slideHeld = false;
+  function setSlide(v) { slideHeld = v; sliding = v && grounded && state === "playing"; if (v && !grounded) sliding = false; }
+  document.getElementById("startBtn").addEventListener("click", start);
+  document.getElementById("againBtn").addEventListener("click", start);
+  var jumpBtn = document.getElementById("jumpBtn");
+  var slideBtn = document.getElementById("slideBtn");
+  jumpBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); doJump(); });
+  slideBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); setSlide(true); });
+  slideBtn.addEventListener("pointerup", function () { setSlide(false); });
+  slideBtn.addEventListener("pointerleave", function () { setSlide(false); });
+  slideBtn.addEventListener("pointercancel", function () { setSlide(false); });
+  canvas.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    var r = canvas.getBoundingClientRect();
+    var y = (e.clientY - r.top) / r.height;
+    if (y > 0.72) setSlide(true); else doJump();
+  });
+  canvas.addEventListener("pointerup", function () { setSlide(false); });
+  document.getElementById("musicBtn").addEventListener("click", function () {
+    musicOn = !musicOn;
+    this.textContent = musicOn ? "🎵 Music: On" : "🔇 Music: Off";
+    if (musicOn) startMusic(); else { try { music.pause(); } catch (e) {} }
+  });
+  document.getElementById("pauseBtn").addEventListener("click", function () {
+    if (state === "playing") { state = "paused"; this.textContent = "▶ Resume"; try { music.pause(); } catch (e) {} }
+    else if (state === "paused") { state = "playing"; this.textContent = "⏸ Pause"; startMusic(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === " " || e.key === "ArrowUp" || e.key === "w") { e.preventDefault(); doJump(); }
+    else if (e.key === "ArrowDown" || e.key === "s") { e.preventDefault(); setSlide(true); }
+    else if (e.key === "p" || e.key === "P") { document.getElementById("pauseBtn").click(); }
+  });
+  document.addEventListener("keyup", function (e) {
+    if (e.key === "ArrowDown" || e.key === "s") setSlide(false);
+  });
+  hud();
+})();
+</script>
+</body>
+</html>

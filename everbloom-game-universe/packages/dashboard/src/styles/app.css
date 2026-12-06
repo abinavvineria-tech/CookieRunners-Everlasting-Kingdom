@@ -1,0 +1,41 @@
+/* Everbloom theme — royal blue, gold, white (mirrors @everbloom/core theme tokens). */
+:root {
+  --royal: #0b2a6f; --royal-bright: #2f6df6; --gold: #c9a227; --gold-bright: #f2c94c;
+  --white: #ffffff; --off-white: #f4f7ff; --ink: #08122e; --petal: #e0679a;
+  --panel: #10265c; --panel-2: #132f6b; --muted: #b9c8ee;
+}
+:root[data-theme='twilight'] { --royal: #140f3a; --royal-bright: #5b4bd6; --panel: #1b1350; --panel-2: #241a52; --muted: #cfc6f5; }
+:root[data-theme='daylight'] { --royal: #16408f; --royal-bright: #3f7dff; --panel: #ffffff; --panel-2: #f2f6ff; --ink: #10224a; --muted: #47619c; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: linear-gradient(180deg, var(--royal), var(--royal-bright)); color: var(--white); min-height: 100vh; }
+:root[data-theme='daylight'] body { color: var(--ink); }
+.eb-app { max-width: 1180px; margin: 0 auto; padding: 16px; }
+.eb-header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; padding: 18px; background: linear-gradient(135deg, var(--panel), var(--panel-2)); border: 2px solid var(--gold); border-radius: 16px; }
+.eb-header h1 { margin: 0; font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.eb-motto { color: var(--gold-bright); margin: 4px 0 0; font-weight: 600; }
+.eb-auth, .eb-player-chip, .eb-settings { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.eb-settings { flex-direction: column; align-items: flex-start; }
+input, select { padding: 10px; border-radius: 8px; border: 1px solid var(--gold); background: var(--off-white); color: var(--ink); min-height: 44px; }
+button { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--gold); background: var(--off-white); color: var(--ink); cursor: pointer; min-height: 44px; font-weight: 600; }
+button:hover:not(:disabled) { background: var(--gold-bright); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.eb-primary { background: var(--gold); color: var(--ink); }
+.eb-selected { background: var(--gold-bright) !important; color: var(--ink); }
+.eb-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.eb-msg { background: #0e8c50; color: #fff; padding: 10px 14px; border-radius: 10px; }
+.eb-error { background: #d64545; color: #fff; padding: 10px 14px; border-radius: 10px; }
+.eb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.eb-card { background: var(--panel); border: 1px solid var(--royal-bright); border-top: 6px solid var(--gold); border-radius: 14px; padding: 14px; }
+.eb-tagline { color: var(--gold-bright); font-weight: 600; margin-top: 0; }
+.eb-meta { color: var(--muted); font-size: 0.9rem; }
+.eb-stage { margin-top: 18px; background: var(--panel); border: 2px solid var(--gold); border-radius: 16px; padding: 16px; }
+.eb-mount { overflow-x: auto; }
+.eb-list li { margin: 8px 0; }
+.eb-footer { margin: 28px 0 8px; text-align: center; color: var(--muted); }
+
+/* Game mount shared classes */
+.eb-bars { font-weight: 700; padding: 10px; background: var(--royal); border: 1px solid var(--gold); border-radius: 10px; margin-bottom: 10px; }
+.eb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.eb-log { min-height: 3.2em; padding: 10px; background: rgba(255,255,255,0.08); border-radius: 10px; margin-bottom: 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

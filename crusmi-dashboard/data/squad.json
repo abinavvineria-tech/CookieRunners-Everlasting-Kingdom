@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "team": "CRUSMI",
+    "full_name": "Cookie Runners United Shadow Milk India",
+    "organization": "Cookie Runners United (CRU)",
+    "captain": "Captain Abinav",
+    "head_coach": "Shadow Milk Cookie",
+    "stadium": "United Stadium",
+    "location": "Trichy, Tamil Nadu, India",
+    "motto": "One Run. One Dream. One United.",
+    "colors": [
+      "Royal Blue",
+      "Gold",
+      "White"
+    ],
+    "canonical_status": "Fictional CRUSMI continuity — separate from official Cookie Run canon.",
+    "roster_policy": "Members are recorded only when confirmed. Unconfirmed members are never invented.",
+    "purelily_note": "PureLily = White Lily Cookie + Pure Vanilla Cookie. Both are equally important parts of PureLily. OG White Lily refers to the original White Lily appearance/chapter, not a separate character. White Lily's retirement and legacy are honored.",
+    "dashboard_version": "1.0.0",
+    "last_updated": "2026-12-06"
+  },
+  "members": [
+    {
+      "id": "m-shadow-milk-cookie",
+      "name": "Shadow Milk Cookie",
+      "role": "Head Coach",
+      "role_type": "staff",
+      "position": "",
+      "availability": "fit",
+      "status": "active",
+      "notes": "Confirmed CRUSMI head coach. Runs training plans at United Stadium.",
+      "added_at": "2026-12-06T10:50:00+05:30"
+    },
+    {
+      "id": "m-captain-abinav",
+      "name": "Captain Abinav",
+      "role": "Captain",
+      "role_type": "staff",
+      "position": "",
+      "availability": "fit",
+      "status": "active",
+      "notes": "Founder and captain of Cookie Runners United. Motto: One Run. One Dream. One United.",
+      "added_at": "2026-12-06T10:50:00+05:30"
+    },
+    {
+      "id": "m-og-white-lily",
+      "name": "OG White Lily",
+      "role": "PureLily — OG White Lily",
+      "role_type": "player",
+      "position": "",
+      "availability": "fit",
+      "status": "active",
+      "notes": "Original White Lily appearance/chapter (OG Lily / Eternal Lily / Happi Lily). Retirement and legacy honored.",
+      "added_at": "2026-12-06T10:50:00+05:30"
+    },
+    {
+      "id": "m-pure-vanilla-cookie",
+      "name": "Pure Vanilla Cookie",
+      "role": "PureLily — Pure Vanilla Cookie",
+      "role_type": "player",
+      "position": "",
+      "availability": "fit",
+      "status": "active",
+      "notes": "Equally important half of PureLily alongside White Lily Cookie.",
+      "added_at": "2026-12-06T10:50:00+05:30"
+    }
+  ]
+}

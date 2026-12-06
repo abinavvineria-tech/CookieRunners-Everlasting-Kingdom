@@ -1,0 +1,54 @@
+{
+  "name": "everbloom-game-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Everbloom Game Universe — a multi-game ecosystem with a unified dashboard, shared progression, web and Android delivery.",
+  "license": "MIT",
+  "author": "Everbloom Game Studio",
+  "workspaces": [
+    "packages/core",
+    "packages/server",
+    "packages/dashboard",
+    "packages/games/great-run",
+    "packages/games/kingdom",
+    "packages/games/adventures",
+    "packages/games/cru-football",
+    "packages/games/originals"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace @everbloom/core && npm run build --workspace @everbloom/server && npm run build --workspace @everbloom/dashboard",
+    "build:core": "npm run build --workspace @everbloom/core",
+    "build:server": "npm run build --workspace @everbloom/server",
+    "build:dashboard": "npm run build --workspace @everbloom/dashboard",
+    "build:games": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspace @everbloom/server",
+    "dev:dashboard": "npm run dev --workspace @everbloom/dashboard",
+    "dev:great-run": "npm run dev --workspace @everbloom/great-run",
+    "dev:kingdom": "npm run dev --workspace @everbloom/kingdom",
+    "dev:adventures": "npm run dev --workspace @everbloom/adventures",
+    "dev:cru-football": "npm run dev --workspace @everbloom/cru-football",
+    "dev:originals": "npm run dev --workspace @everbloom/originals",
+    "start": "npm run start --workspace @everbloom/server",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b packages/core packages/server packages/dashboard --pretty false",
+    "lint": "npm run lint --workspaces --if-present",
+    "android:sync": "node scripts/capacitor-sync.mjs",
+    "android:build": "node scripts/build-apk.mjs",
+    "vercel:build": "npm run build"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}

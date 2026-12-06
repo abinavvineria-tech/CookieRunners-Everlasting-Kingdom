@@ -1,0 +1,60 @@
+{
+  "name": "cru",
+  "title": "Cookie Runners United — collaborative kingdom",
+  "description": "Gitea and SSH stay reachable on the local network so the squad can work together, while development servers remain bound to localhost. One Run. One Dream. One Secure Kingdom.",
+  "organization": "Cookie Runners United",
+  "rules": [
+    {
+      "id": "p-cru-001",
+      "service": "gitea",
+      "action": "allow",
+      "scope": "lan",
+      "ports": [3000],
+      "protocol": "tcp",
+      "profile": "cru",
+      "enabled": true,
+      "note": "Gitea web reachable on the LAN for squad collaboration",
+      "created_at": "",
+      "updated_at": ""
+    },
+    {
+      "id": "p-cru-002",
+      "service": "gitea",
+      "action": "allow",
+      "scope": "lan",
+      "ports": [2222],
+      "protocol": "tcp",
+      "profile": "cru",
+      "enabled": true,
+      "note": "Gitea built-in SSH reachable on the LAN",
+      "created_at": "",
+      "updated_at": ""
+    },
+    {
+      "id": "p-cru-003",
+      "service": "sshd",
+      "action": "allow",
+      "scope": "lan",
+      "ports": [8022],
+      "protocol": "tcp",
+      "profile": "cru",
+      "enabled": true,
+      "note": "Termux SSH reachable on the LAN for remote administration",
+      "created_at": "",
+      "updated_at": ""
+    },
+    {
+      "id": "p-cru-004",
+      "service": "devserver",
+      "action": "deny",
+      "scope": "localhost",
+      "ports": [3000, 5000, 5173, 8000, 8080],
+      "protocol": "tcp",
+      "profile": "cru",
+      "enabled": true,
+      "note": "Development servers stay local to the device",
+      "created_at": "",
+      "updated_at": ""
+    }
+  ]
+}
