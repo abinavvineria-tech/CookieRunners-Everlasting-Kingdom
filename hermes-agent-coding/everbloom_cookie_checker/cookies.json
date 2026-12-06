@@ -1,0 +1,197 @@
+{
+  "metadata": {
+    "title": "Everbloom Cookie Name Database",
+    "creator": "Captain Abinav",
+    "version": "1.0.0",
+    "last_updated": "2026-12-05",
+    "theme": "Everbloom Kingdom",
+    "brand_colors": ["Royal Blue", "Gold", "White"],
+    "source": "Curated from official Cookie Run titles: Cookie Run: Kingdom, Cookie Run: OvenBreak, Cookie Run: OvenSmash, Cookie Run: Witch's Castle.",
+    "completeness": "INCOMPLETE — curated sample database, NOT exhaustive. It does not contain every cookie from any game.",
+    "disclaimer": "A cookie missing from this database does NOT mean the cookie is absent from the game. The database is community-maintained and intended to be updated by the user from official sources (Devsisters, official game sites, official announcements).",
+    "supported_games": [
+      "CookieRun: Kingdom",
+      "CookieRun: OvenBreak",
+      "CookieRun: OvenSmash",
+      "CookieRun: Witch's Castle"
+    ],
+    "update_instructions": "Edit cookies.json and add entries under the 'cookies' array. Each entry needs: name (string), games (list of supported game names), aliases (optional list of spelling variations), source (string), notes (optional string). Then bump metadata.version and metadata.last_updated."
+  },
+  "cookies": [
+    {
+      "name": "Pure Vanilla Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Pure Vanilla"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": "PureLily partner — White Lily Cookie + Pure Vanilla Cookie."
+    },
+    {
+      "name": "White Lily Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["OG Lily", "Eternal Lily", "Happi Lily"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": "Original White Lily Cookie appearance/chapter (OG Lily). Retired from gacha; story legacy preserved. PureLily partner."
+    },
+    {
+      "name": "GingerBrave",
+      "games": ["CookieRun: Kingdom", "CookieRun: OvenBreak", "CookieRun: OvenSmash"],
+      "aliases": ["Ginger Brave"],
+      "source": "Cookie Run: Kingdom / OvenBreak / OvenSmash (Devsisters)",
+      "notes": "Flagship Cookie appearing across multiple titles."
+    },
+    {
+      "name": "Strawberry Cookie",
+      "games": ["CookieRun: Kingdom", "CookieRun: OvenBreak", "CookieRun: OvenSmash"],
+      "aliases": ["Strawberry"],
+      "source": "Cookie Run: Kingdom / OvenBreak / OvenSmash (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Chocolate Cookie",
+      "games": ["CookieRun: Kingdom", "CookieRun: OvenBreak", "CookieRun: OvenSmash"],
+      "aliases": ["Choco", "Chocolate"],
+      "source": "Cookie Run: Kingdom / OvenBreak / OvenSmash (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Herb Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Herb"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Almond Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Almond"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Coconut Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Coconut"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Madeleine Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Madeleine"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Sea Fairy Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Sea Fairy"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Dark Choco Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Dark Choco"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Black Raspberry Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Black Raspberry"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Hollyberry Cookie",
+      "games": ["CookieRun: Kingdom", "CookieRun: OvenBreak"],
+      "aliases": ["Hollyberry"],
+      "source": "Cookie Run: Kingdom / OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Eclair Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Eclair"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Tiger Lily Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Tiger Lily"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Pistachio Cookie",
+      "games": ["CookieRun: Kingdom"],
+      "aliases": ["Pistachio"],
+      "source": "Cookie Run: Kingdom (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Wizard Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Wizard"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Vampire Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Vampire"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Pumpkin Pie Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Pumpkin Pie"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Ice Cream Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Ice Cream"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Mint Choco Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Mint Choco", "Mint Chocolate"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Cotton Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Cotton"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Cherry Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Cherry"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Espresso Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Espresso"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    },
+    {
+      "name": "Cream Puff Cookie",
+      "games": ["CookieRun: OvenBreak"],
+      "aliases": ["Cream Puff"],
+      "source": "Cookie Run: OvenBreak (Devsisters)",
+      "notes": ""
+    }
+  ]
+}
