@@ -1,0 +1,4 @@
+# Everbloom Cookie Name Checker
+# No external dependencies are required — the application uses only the
+# Python 3 standard library (json, os, difflib, argparse).
+# Compatible with Python 3 on Termux (Android) and desktop platforms.
