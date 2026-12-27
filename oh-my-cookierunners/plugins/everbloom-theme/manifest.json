@@ -1,0 +1,14 @@
+{
+  "name": "everbloom-theme",
+  "version": "1.0.0",
+  "description": "Everbloom royal-blue/gold/white theme assets with cherry-blossom accents for all adapters.",
+  "adapter": "neovim",
+  "hooks": {
+    "install": "install.sh"
+  },
+  "files": [
+    "everbloom.colors.json",
+    "manifest.json",
+    "install.sh"
+  ]
+}

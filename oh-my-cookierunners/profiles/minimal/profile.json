@@ -1,0 +1,11 @@
+{
+  "name": "minimal",
+  "description": "Minimal profile: Hermes adapter only, no plugins, bare-bones configuration for low-resource devices.",
+  "theme": "everbloom",
+  "adapters": ["hermes"],
+  "default_plugins": [],
+  "config_overlays": {
+    "debug_mode": false,
+    "auto_backup": true
+  }
+}

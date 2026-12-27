@@ -1,0 +1,14 @@
+{
+  "name": "cookie-run-tools",
+  "version": "1.0.0",
+  "description": "Cookie Run kingdom, event, and Cookie Run: Kingdom tooling for Cookie Runners.",
+  "adapter": "opencode",
+  "hooks": {
+    "install": "install.sh"
+  },
+  "files": [
+    "cookie_run_tools.py",
+    "manifest.json",
+    "install.sh"
+  ]
+}

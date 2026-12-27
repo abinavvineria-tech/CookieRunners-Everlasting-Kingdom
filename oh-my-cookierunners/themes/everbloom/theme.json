@@ -1,0 +1,18 @@
+{
+  "name": "everbloom",
+  "description": "Everbloom Kingdom visual identity — Royal Blue / Gold / White with cherry-blossom accents.",
+  "palette": {
+    "royal_blue": "#4169E1",
+    "gold": "#FFD700",
+    "white": "#FFFFFF",
+    "cherry": "#FF69B4"
+  },
+  "motto": "One Run. One Dream. One United.",
+  "accent": "cherry-blossom",
+  "terminal_typography": {
+    "header": "🌸",
+    "cookie": "🍪",
+    "blossom": "🌸",
+    "bullet": "•"
+  }
+}

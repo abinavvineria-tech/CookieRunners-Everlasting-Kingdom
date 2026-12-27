@@ -1,0 +1,11 @@
+{
+  "name": "developer",
+  "description": "Developer-focused profile: all adapters enabled, lily-assistant + cookie-run-tools plugins, developer-friendly tooling.",
+  "theme": "everbloom",
+  "adapters": ["hermes", "pi", "opencode", "xonsh", "neovim", "zsh"],
+  "default_plugins": ["lily-assistant", "cookie-run-tools", "everbloom-theme"],
+  "config_overlays": {
+    "debug_mode": true,
+    "show_adapter_details": true
+  }
+}

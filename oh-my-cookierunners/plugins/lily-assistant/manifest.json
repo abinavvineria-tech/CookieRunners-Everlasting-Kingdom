@@ -1,0 +1,16 @@
+{
+  "name": "lily-assistant",
+  "version": "1.0.0",
+  "description": "PureLily-focused assistant commands for White Lily Cookie + Pure Vanilla Cookie.",
+  "adapter": "hermes",
+  "hooks": {
+    "install": "install.sh",
+    "remove": "remove.sh"
+  },
+  "files": [
+    "lily_assistant.py",
+    "manifest.json",
+    "install.sh",
+    "remove.sh"
+  ]
+}

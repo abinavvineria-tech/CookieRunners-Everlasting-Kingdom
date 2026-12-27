@@ -1,0 +1,11 @@
+{
+  "name": "everbloom",
+  "description": "Everbloom Kingdom — Cookie Run companion centered on PureLily (White Lily Cookie + Pure Vanilla Cookie). Royal Blue / Gold / White theme with cherry-blossom accents.",
+  "theme": "everbloom",
+  "default_profile": true,
+  "adapters": ["hermes", "pi", "opencode", "xonsh", "neovim"],
+  "default_plugins": ["lily-assistant", "everbloom-theme"],
+  "config_overlays": {
+    "welcome_message": "🌸 Everbloom Kingdom — One Kingdom. Every Cookie. One Everlasting Bloom."
+  }
+}
