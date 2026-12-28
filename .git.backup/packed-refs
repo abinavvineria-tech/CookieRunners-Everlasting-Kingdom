@@ -1,0 +1,6 @@
+# pack-refs with: peeled fully-peeled sorted 
+db5caeb8352f8a57668d3557ea99e73eedc1ac08 refs/remotes/origin/cookie-run-projects
+8ed64eacbe7d443f7befefedaa78a0b586aabdd8 refs/remotes/origin/feat/publish-hermes-skills
+a5fd90e3f3de6e2e8075866c3750305ddbc25c2a refs/remotes/origin/hermes-backup
+633683ae91e87aa1e36a9f9378f058c2f47bb9ad refs/remotes/origin/main
+09554b963d9a366de79b7ad3f39fa523702448b5 refs/remotes/origin/master

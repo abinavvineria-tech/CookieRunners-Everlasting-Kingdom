@@ -1,0 +1,11 @@
+feat: add Everbloom HQ agent dashboard (backend + frontend)
+
+Full-stack agent management dashboard for the CookieVerse:
+- FastAPI backend (Python) with SQLite DB, pi/omp/hermes agent adapters,
+  REST routes for org/agents/run/sessions/projects/tasks/approvals/logs/usage/heartbeat
+- React + Vite frontend with Tailwind (Everbloom theme), agent grid, KPIs,
+  sessions, tasks, approvals, usage, org chart panels
+- Root .gitignore (Python/Node artifacts, DBs, logs)
+- Fixed Tailwind config: top-level royal-blue/dark-soft/gold/botanical
+  colors so bare utilities resolve; bracketed opacity bg-white/[3];
+  underscore-separated arbitrary shadow values
